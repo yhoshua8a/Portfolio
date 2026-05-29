@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* Estilos base de respaldo */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #0B0F19 !important; /* Forzamos el lienzo oscuro */
+  color: #F8FAFC;
+}
+
+
+@layer utilities {
+  @keyframes shine {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  .animate-shine {
+    animation: shine 0.8s ease-out;
+  }
+}
+
+@layer utilities {
+  /* ... tus animaciones anteriores (scan, shine, spin-slow) ... */
+
+  /* Animación de deslizamiento de texto para 4 elementos */
+  @keyframes textSlide {
+    0%, 20% { transform: translateY(0%); }
+    25%, 45% { transform: translateY(-25%); }
+    50%, 70% { transform: translateY(-50%); }
+    75%, 95% { transform: translateY(-75%); }
+    100% { transform: translateY(0%); }
+  }
+
+  .animate-text-slide {
+    animation: textSlide 10s cubic-bezier(0.83, 0, 0.17, 1) infinite;
+  }
+}
+
+@layer utilities {
+  /* ... tus animaciones anteriores ... */
+
+  /* Marquee translating completely from 0 to -100% */
+  @keyframes marqueeLeft {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Marquee translating inversely from -100% to 0 */
+  @keyframes marqueeRight {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(0%); }
+  }
+
+  .animate-marquee-left {
+    animation: marqueeLeft 25s linear infinite;
+  }
+
+  .animate-marquee-right {
+    animation: marqueeRight 25s linear infinite;
+  }
+}
+
+@keyframes ambientGlow {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(-45%, -55%) scale(1.1) rotate(120deg);
+  }
+  66% {
+    transform: translate(-55%, -45%) scale(0.9) rotate(240deg);
+  }
+}
+
+.animate-ambient-glow {
+  animation: ambientGlow 15s ease-in-out infinite;
+}
+
+/* ==========================================
+   INFINITE TYPEWRITER ANIMATION (Write -> Hold -> Delete -> Loop)
+   ========================================== */
+@keyframes typingInfinite {
+  0%, 100% { width: 0; }
+  40% { width: 100%; } /* Se escribe por completo en el primer 40% del tiempo */
+  70% { width: 100%; } /* Se mantiene completamente visible del 40% al 70% */
+  90% { width: 0; }    /* Se borra del 70% al 90% */
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--color-brand, #3b82f6); }
+}
+
+.animate-typewriter-infinite {
+  animation: 
+    typingInfinite 6s steps(29, end) infinite,
+    blink-caret 0.75s step-end infinite;
+}
